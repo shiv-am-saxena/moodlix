@@ -142,7 +142,7 @@ export default function MusicPlayer() {
     const VolumeIcon = volume === 0 ? IoVolumeMute : volume < 0.5 ? IoVolumeLow : IoVolumeHigh;
 
     return (
-        <section className="flex h-full w-full flex-col justify-between overflow-hidden border border-white/10 bg-zinc-950 text-white">
+        <section className="flex h-full w-full flex-col overflow-hidden border border-white/10 bg-zinc-950 text-white">
             <div className="relative min-h-96 overflow-hidden bg-zinc-900 sm:min-h-110">
                 <Image
                     src={track.poster}

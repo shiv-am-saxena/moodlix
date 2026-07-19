@@ -11,7 +11,7 @@ function Navbar() {
         <header className="sticky top-0 z-50 border-b border-white/10 bg-zinc-950/80 backdrop-blur-xl">
             <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
                 <Link href="/" className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 via-rose-500 to-orange-400 text-sm font-black tracking-tight text-white shadow-lg shadow-rose-500/25">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-linear-to-br from-pink-500 via-rose-500 to-orange-400 text-sm font-black tracking-tight text-white shadow-lg shadow-rose-500/25">
                         M
                     </span>
                     <span className="text-xl font-semibold tracking-tight text-white">
