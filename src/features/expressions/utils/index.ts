@@ -65,21 +65,19 @@ export const init = async ({ landmarkerRef, videoRef, streamRef, cancelled }: In
 interface DetectExpressionParams {
 	videoRef: React.RefObject<HTMLVideoElement | null>;
 	landmarkerRef: React.RefObject<FaceLandmarker | null>;
-	setExpression: React.Dispatch<React.SetStateAction<string>>;
 	scores: React.RefObject<Map<string, number>>;
 }
 
-export const detectExpression = ({ videoRef, landmarkerRef, setExpression, scores }: DetectExpressionParams) => {
+export const detectExpression = ({ videoRef, landmarkerRef, scores }: DetectExpressionParams) => {
 	const video = videoRef.current;
 	const landmarker = landmarkerRef.current;
 
-	if (!video || !landmarker) return;
+	if (!video || !landmarker) return null;
 
 	const results = landmarker.detectForVideo(video, video.currentTime * 1000);
 
 	if (!results.faceBlendshapes?.length) {
-		setExpression("No face detected");
-		return;
+		return "No face detected";
 	}
 
 	scores.current.clear();
@@ -91,7 +89,11 @@ export const detectExpression = ({ videoRef, landmarkerRef, setExpression, score
 	const smile = ((scores.current.get("mouthSmileLeft") ?? 0) + (scores.current.get("mouthSmileRight") ?? 0)) / 2;
 
 	const frown = ((scores.current.get("mouthFrownLeft") ?? 0) + (scores.current.get("mouthFrownRight") ?? 0)) / 2;
-	const surprise = (scores.current.get("jawOpen") ?? 0) > 0.05 && (scores.current.get("browInnerUp") ?? 0) > 0.05 && (scores.current.get("eyeWideLeft") ?? 0) > 0.05 && (scores.current.get("eyeWideRight") ?? 0) > 0.05;
+	const surprise =
+		(scores.current.get("jawOpen") ?? 0) > 0.05 &&
+		(scores.current.get("browInnerUp") ?? 0) > 0.05 &&
+		(scores.current.get("eyeWideLeft") ?? 0) > 0.05 &&
+		(scores.current.get("eyeWideRight") ?? 0) > 0.05;
 
 	let exp = "😐 Neutral";
 
@@ -103,5 +105,5 @@ export const detectExpression = ({ videoRef, landmarkerRef, setExpression, score
 		exp = "😢 Sad";
 	}
 
-	setExpression(exp);
+	return exp;
 };

@@ -3,6 +3,13 @@ import type { FaceLandmarker } from "@mediapipe/tasks-vision";
 import { useEffect, useRef, useState } from "react";
 import { detectExpression, init } from "../utils";
 
+type ExpressionHistoryItem = {
+    label: string;
+    time: string;
+};
+
+const HISTORY_STORAGE_KEY = "moodlix-expression-history";
+
 export default function FaceExpression() {
     const videoRef = useRef<HTMLVideoElement>(null);
     const landmarkerRef = useRef<FaceLandmarker | null>(null);
@@ -11,7 +18,26 @@ export default function FaceExpression() {
     const [cameraStarted, setCameraStarted] = useState(false);
     const [expression, setExpression] = useState("Click Detect");
     const [cancelled, setCancelled] = useState(false);
+    const [expressionHistory, setExpressionHistory] = useState<ExpressionHistoryItem[]>(() => {
+        if (typeof window === "undefined") return [];
+
+        try {
+            const storedHistory = window.localStorage.getItem(HISTORY_STORAGE_KEY);
+            return storedHistory ? (JSON.parse(storedHistory) as ExpressionHistoryItem[]) : [];
+        } catch (error) {
+            console.error(error);
+            return [];
+        }
+    });
     const scores = useRef(new Map<string, number>());
+
+    useEffect(() => {
+        try {
+            window.localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(expressionHistory));
+        } catch (error) {
+            console.error(error);
+        }
+    }, [expressionHistory]);
 
     useEffect(() => {
         if (!cameraStarted) return;
@@ -28,6 +54,24 @@ export default function FaceExpression() {
             streamRef.current = null;
         };
     }, [cameraStarted, cancelled]);
+
+    const handleDetectExpression = () => {
+        const detectedExpression = detectExpression({ videoRef, landmarkerRef, scores });
+
+        if (!detectedExpression) return;
+
+        setExpression(detectedExpression);
+
+        const time = new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+        });
+
+        setExpressionHistory((current) => [
+            { label: detectedExpression, time },
+            ...current.filter((item) => item.label !== detectedExpression),
+        ].slice(0, 5));
+    };
 
     return (
         <section className="flex flex-col items-center gap-6 text-center md:items-center md:text-left">
@@ -69,7 +113,7 @@ export default function FaceExpression() {
             {cameraStarted ? (
                 <div className="flex w-full flex-col items-center justify-center gap-4 md:items-center md:text-center">
                     <button
-                        onClick={() => detectExpression({ videoRef, landmarkerRef, setExpression, scores })}
+                        onClick={handleDetectExpression}
                         className="inline-flex items-center rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5 hover:bg-emerald-400"
                     >
                         Detect Expression
@@ -85,6 +129,39 @@ export default function FaceExpression() {
                     </div>
                 </div>
             ) : null}
+
+            <div className="w-full max-w-sm rounded-3xl border border-white/10 bg-white/5 p-4 text-left">
+                <div className="mb-3 flex items-center justify-between gap-4">
+                    <p className="text-xs uppercase tracking-[0.2em] text-zinc-500">
+                        Recent Expressions
+                    </p>
+                    <span className="text-xs text-zinc-400">
+                        Last 5
+                    </span>
+                </div>
+
+                {expressionHistory.length ? (
+                    <ul className="space-y-2">
+                        {expressionHistory.map((item) => (
+                            <li
+                                key={`${item.label}-${item.time}`}
+                                className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/20 px-3 py-2"
+                            >
+                                <span className="text-sm font-medium text-white">
+                                    {item.label}
+                                </span>
+                                <span className="text-xs text-zinc-400">
+                                    {item.time}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                ) : (
+                    <p className="text-sm text-zinc-400">
+                        No expressions saved yet.
+                    </p>
+                )}
+            </div>
         </section>
     );
 }

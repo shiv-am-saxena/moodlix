@@ -101,7 +101,7 @@ export default function Playlist() {
     const audioRef = useRef<HTMLAudioElement>(null);
     const shouldAutoplayRef = useRef(false);
     const [trackIndex, setTrackIndex] = useState(0);
-    const [history, setHistory] = useState<Track[]>(tracks);
+    const [history, setHistory] = useState<Track[]>([]);
 
     const currentTrack = useMemo(() => tracks[trackIndex], [trackIndex]);
 
