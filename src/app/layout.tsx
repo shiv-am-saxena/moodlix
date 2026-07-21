@@ -1,6 +1,8 @@
 "use client";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import { Provider } from "react-redux";
+import store from "@/store/store";
 
 export default function RootLayout({
   children,
@@ -13,8 +15,10 @@ export default function RootLayout({
       className={`h-full antialiased`}
     >
       <body className="min-h-screen bg-zinc-950 text-white">
-        <Navbar />
-        <main>{children}</main>
+        <Provider store={store}>
+          <Navbar />
+          <main>{children}</main>
+        </Provider>
       </body>
     </html>
   );

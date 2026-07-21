@@ -1,0 +1,594 @@
+[
+    {
+		"name": "Unfuckwithable",
+		"singer": "Sidhu Moose Wala, Afsana Khan",
+		"album": "Moosetape",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/UNFUCKWITHABLE%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548898782",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image.png"
+	},
+    {
+		"name": "US",
+		"singer": "Sidhu Moose Wala, Raja Kumari",
+		"album": "Moosetape",
+		"mood": "romantic",
+		"link": "https://ik.imagekit.io/shivamporto/Music/US%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548896339",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image.png"
+	},
+    {
+		"name": "We Rollin",
+		"singer": "Shubh",
+		"album": "Still Rollin",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/We%20Rollin%20-%20Shubh.mp3?updatedAt=1784548894759",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/still-rollin_3EfEJfoTN.png"
+	},
+    {
+		"name": "Trend",
+		"singer": "Sidhu Moose Wala",
+		"album": "PBX 1",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Trend.mp3?updatedAt=1784548894333",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/pbx1.png"
+	},
+    {
+		"name": "YKWIM",
+		"singer": "Karan Aujla, KR$NA",
+		"album": "Making Memories",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/YKWIM%20-%20Karan%20Aujla.mp3?updatedAt=1784548894199",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/ykwim.png"
+	},
+    {
+		"name": "Paapi",
+		"singer": "Sidhu Moose Wala",
+		"album": "Paapi (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Paapi%20-%20Sidhu%20Moose%20Wala%20(1).mp3?updatedAt=1784548891053",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_fG1Z6yXiZ.png"
+	},
+    {
+		"name": "Wardaat",
+		"singer": "Singga",
+		"album": "Wardaat (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Wardaat.mp3?updatedAt=1784548890392",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/wardaat.png"
+	},
+    {
+		"name": "We Made It",
+		"singer": "Parmish Verma, Sunny Malton",
+		"album": "We Made It (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/We%20Made%20It%20-%20Parmish%20Verma.mp3?updatedAt=1784548890284",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_Neoq2YxHlH.png"
+	},
+    {
+		"name": "Aroma",
+		"singer": "Sidhu Moose Wala",
+		"album": "Moosetape",
+		"mood": "romantic",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Aroma.mp3?updatedAt=1784548889210",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image.png"
+	},
+    {
+		"name": "These Days",
+		"singer": "Sidhu Moose Wala, Bohemia",
+		"album": "Moosetape",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/These%20Days%20Sidhu%20Moose%20Wala%20320%20Kbps.mp3?updatedAt=1784548887152",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image.png"
+	},
+    {
+		"name": "Lifestyle",
+		"singer": "Sidhu Moose Wala, Banka",
+		"album": "Moosetape",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Lifestyle%20Sidhu%20Moose%20Wala%20320%20Kbps.mp3?updatedAt=1784548885644",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_UlHsKyE7k.png"
+	},
+    {
+		"name": "Dhakka",
+		"singer": "Sidhu Moose Wala, Afsana Khan",
+		"album": "Dhakka (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Dhakka%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548883681",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_OXSb1O-wi.png"
+	},
+    {
+		"name": "Tibbeyan Da Putt",
+		"singer": "Sidhu Moose Wala",
+		"album": "Tibbeyan Da Putt (Single)",
+		"mood": "neutral",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Tibbeyan%20Da%20Putt%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548880808",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_Q1BI9e9U0.png"
+	},
+    {
+		"name": "Vaar",
+		"singer": "Sidhu Moose Wala",
+		"album": "Vaar (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/_%20Vaar_320(PagalWorld.com.se).mp3?updatedAt=1784548880224",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_JktyFimZA.png"
+	},
+    {
+		"name": "My Block",
+		"singer": "Sidhu Moose Wala",
+		"album": "My Block (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/My%20Block.mp3?updatedAt=1784548878606",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_CNOVLh7LA.png"
+	},
+    {
+		"name": "Doctor",
+		"singer": "Sidhu Moose Wala",
+		"album": "Doctor (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Doctor%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548877746",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_mEc_IDYMF.png"
+	},
+    {
+		"name": "Racks and Rounds",
+		"singer": "Sidhu Moose Wala, Sikander Kahlon",
+		"album": "Moosetape",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Racks%20and%20Rounds.mp3?updatedAt=1784548876788",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image.png"
+	},
+    {
+		"name": "Dark Love",
+		"singer": "Sidhu Moose Wala",
+		"album": "Dark Love (Single)",
+		"mood": "romantic",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Dark%20Love%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548875749",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_rAEzxVJ_t.png"
+	},
+    {
+		"name": "Warning Shots",
+		"singer": "Sunny Malton",
+		"album": "Warning Shots (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Warning%20Shots%20Sunny%20Milton.mp3?updatedAt=1784548871828",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_YP2dEWL5C.png"
+	},
+    {
+		"name": "295",
+		"singer": "Sidhu Moose Wala",
+		"album": "Moosetape",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/295%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548871749",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image.png"
+	},
+    {
+		"name": "Aam Jahe Munde",
+		"singer": "Parmish Verma, Pardhaan",
+		"album": "Aam Jahe Munde (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/new_320_Aam%20Jahe%20Munde%20-%20Parmish%20Verma.mp3?updatedAt=1784548867974",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_aJqNXShO9.png"
+	},
+    {
+		"name": "Goli",
+		"singer": "Sidhu Moose Wala",
+		"album": "Goli (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Goli.mp3?updatedAt=1784548865435",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_gtssrpsOi.png"
+	},
+    {
+		"name": "Mera Na",
+		"singer": "Sidhu Moose Wala, Burna Boy, Steel Banglez",
+		"album": "Mera Na (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Mera%20Na%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548864691",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_32gKWA0PQ.png"
+	},
+    {
+		"name": "Youngest In Charge",
+		"singer": "Sidhu Moose Wala",
+		"album": "Youngest In Charge (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Youngest%20In%20Charge%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548862865",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_4i4RC58QV.png"
+	},
+    {
+		"name": "47",
+		"singer": "Sidhu Moose Wala, MIST, Steel Banglez",
+		"album": "47 (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/47%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548860282",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_RAFxHWZkh.png"
+	},
+    {
+		"name": "Mafia Style",
+		"singer": "Sidhu Moose Wala",
+		"album": "Mafia Style (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/new_320_Mafia%20Style%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548859910",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_UCHUtZRxZ.png"
+	},
+    {
+		"name": "Jailaan",
+		"singer": "Sidhu Moose Wala",
+		"album": "Moosa Jatt",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Jailaan%20From%20Moosa%20Jatt.mp3?updatedAt=1784548855340",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_qHBp23hNf.png"
+	},
+    {
+		"name": "Baapu",
+		"singer": "Sidhu Moose Wala",
+		"album": "Snitches Get Stitches",
+		"mood": "neutral",
+		"link": "https://ik.imagekit.io/shivamporto/Poster/image_yYCpbYdzg.png",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_yYCpbYdzg.png"
+	},
+    {
+		"name": "P.O.V (Point of View)",
+		"singer": "Karan Aujla",
+		"album": "P.O.V (Point of View) (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/P.O.V_320(PagalWorld.com.se).mp3?updatedAt=1784548853868",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_N8xZjymJY.png"
+	},
+	{
+		"name": "Selfmade",
+		"singer": "Sidhu Moose Wala",
+		"album": "PBX 1",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Selfmade.mp3?updatedAt=1784548853240",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/pbx1.png"
+	},
+	{
+		"name": "8 Cylinder",
+		"singer": "Sidhu Moose Wala",
+		"album": "8 Cylinder (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/8%20Cylinder.mp3?updatedAt=1784548848782",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_NT0Rfnn7d.png"
+	},
+	{
+		"name": "Same Beef",
+		"singer": "Bohemia, Sidhu Moose Wala",
+		"album": "Same Beef (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Same%20Beef%20-%20Bohemia.mp3?updatedAt=1784548843498",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_ggRmOl2Hg.png"
+	},
+	{
+		"name": "Everybody Hurts",
+		"singer": "Sidhu Moose Wala",
+		"album": "No Name",
+		"mood": "romantic",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Everybody%20Hurts_320(PagalWorld.com.se).mp3?updatedAt=1784548839995",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/no-name.png?updatedAt=1784553495744"
+	},
+	{
+		"name": "Tochan",
+		"singer": "Sidhu Moose Wala, Byg Byrd",
+		"album": "Tochan (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Tochan.mp3?updatedAt=1784548830282",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/tochan.png"
+	},
+	{
+		"name": "Game",
+		"singer": "Sidhu Moose Wala, Shooter Kahlon",
+		"album": "Game (Single)",
+		"mood": "sad",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Game%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548828059",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_a3ITFuT02.png"
+	},
+	{
+		"name": "Satisfy",
+		"singer": "Sidhu Moose Wala, Shooter Kahlon",
+		"album": "Satisfy (Single)",
+		"mood": "sad",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Satisfy%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548826431",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_noBGBnDbp.png"
+	},
+	{
+		"name": "Bambiha Bole",
+		"singer": "Sidhu Moose Wala, Amrit Maan",
+		"album": "Bambiha Bole (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Bambiha%20Bole%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548826069",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_xDgw_0BvO.png"
+	},
+	{
+		"name": "Baller",
+		"singer": "Shubh",
+		"album": "Baller (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Baller_320(PagalWorld.com.se).mp3?updatedAt=1784548823855",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_m-Ugl4Bes.png"
+	},
+	{
+		"name": "Scapegoat",
+		"singer": "Sidhu Moose Wala",
+		"album": "Scapegoat (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Scapegoat_192(PagalWorld.com.se).mp3?updatedAt=1784548822424",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_nkUw8ll1T.png"
+	},
+	{
+		"name": "Moosedrilla",
+		"singer": "Sidhu Moose Wala, DIVINE",
+		"album": "Moosetape",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Sidhu%20Moose%20Wala%20-%20Moosedrilla_192(PagalWorld.com.se).mp3?updatedAt=1784548820981",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_5KjyYFRQ7.png"
+	},
+	{
+		"name": "SYL",
+		"singer": "Sidhu Moose Wala",
+		"album": "SYL (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/SYL_192(PagalWorld.com.se).mp3?updatedAt=1784548820100",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_yW1J4iAGT.png"
+	},
+	{
+		"name": "Signed to God",
+		"singer": "Sidhu Moose Wala",
+		"album": "Moosetape",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Signed%20to%20God%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548818508",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_84YFFWZeL.png"
+	},
+	{
+		"name": "Just Listen",
+		"singer": "Sidhu Moose Wala",
+		"album": "Just Listen (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Just%20Listen%20-%20Sidhu%20Moose%20Wala%20190Kbps.mp3?updatedAt=1784548816672",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_51tgNRym3.png"
+	},
+	{
+		"name": "Issa Jatt",
+		"singer": "Sidhu Moose Wala",
+		"album": "Issa Jatt (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Issa%20Jatt.mp3?updatedAt=1784548814778",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_mhoDbJdxs.png"
+	},
+	{
+		"name": "22 22",
+		"singer": "Sidhu Moose Wala, Gulab Sidhu",
+		"album": "22 22 (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/22%2022%20-%20Sidhu%20Moose%20Wala%20Gulab%20Sidhu.mp3?updatedAt=1784548814519",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_RBjM8xYr9.png"
+	},
+	{
+		"name": "Legend",
+		"singer": "Sidhu Moose Wala",
+		"album": "PBX 1",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Legend%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548810193",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_PmuCcKhtD.png"
+	},
+	{
+		"name": "IDGAF",
+		"singer": "Sidhu Moose Wala, Morrisson",
+		"album": "Moosetape",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/IDGAF%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548809950",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_H7C3DAVu5.png"
+	},
+	{
+		"name": "Fuck Em All",
+		"singer": "Sidhu Moose Wala, Sunny Malton",
+		"album": "Fuck Em All (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Fuck%20Em%20All_192(PagalWorld.com.se).mp3?updatedAt=1784548808199",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_ItxRp8oYb.png"
+	},
+	{
+		"name": "Famous",
+		"singer": "Sidhu Moose Wala",
+		"album": "Famous (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Famous%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548805619",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_PLW-04VJl.png"
+	},
+	{
+		"name": "Levels",
+		"singer": "Sidhu Moose Wala",
+		"album": "Levels (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Levels_192(PagalWorld.com.se).mp3?updatedAt=1784548804759",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_E5bdbRtsf.png"
+	},
+	{
+		"name": "Daku",
+		"singer": "Chani Nattan, Inderpal Moga",
+		"album": "Daku (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Daku_320(PagalWorld.com.se).mp3?updatedAt=1784548798553",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_WS1-mD5K_.png"
+	},
+	{
+		"name": "52 Bars",
+		"singer": "Karan Aujla",
+		"album": "Four You",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/52%20Bars_192(PagalWorld.com.se).mp3?updatedAt=1784548795863",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_r26fYYR-A.png"
+	},
+	{
+		"name": "No Reason",
+		"singer": "Parmish Verma",
+		"album": "No Reason (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/No%20Reason_192(PagalWorld.com.se).mp3?updatedAt=1784548794389",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_Cru47fCe8.png"
+	},
+	{
+		"name": "Old Skool",
+		"singer": "Sidhu Moose Wala, Prem Dhillon, Naseeb",
+		"album": "Old Skool (Single)",
+		"mood": "nostalgic",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Old%20Skool%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548794262",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_FOrPt6oaL.png"
+	},
+	{
+		"name": "Calaboose",
+		"singer": "Sidhu Moose Wala",
+		"album": "Moosetape",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Calaboose%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548792980",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image.png"
+	},
+	{
+		"name": "Love Sick",
+		"singer": "Sidhu Moose Wala",
+		"album": "No Name",
+		"mood": "romantic",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Love%20Sick%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548792026",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/no-name.png"
+	},
+	{
+		"name": "So High",
+		"singer": "Sidhu Moose Wala",
+		"album": "So High (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/So%20High%20-%20Sidhu%20Moose%20Wala%20190Kbps.mp3?updatedAt=1784548789777",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_jFNFpKh2A.png"
+	},
+	{
+		"name": "G Shit",
+		"singer": "Sidhu Moose Wala",
+		"album": "Moosetape",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/G%20Shit%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548788385",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_fJAsO-Ei3.png"
+	},
+	{
+		"name": "Sanju",
+		"singer": "Sidhu Moose Wala",
+		"album": "Sanju (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Sanju%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548785808",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_NvDb1zGnE.png"
+	},
+	{
+		"name": "Invincible",
+		"singer": "Sidhu Moose Wala",
+		"album": "Moosetape",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Invincible%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548785535",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image.png"
+	},
+	{
+		"name": "Power",
+		"singer": "Sidhu Moose Wala",
+		"album": "Moosetape",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Power%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548785277",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image.png"
+	},
+	{
+		"name": "Regret",
+		"singer": "Sidhu Moose Wala",
+		"album": "Moosetape",
+		"mood": "emotional",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Regret(PagalWorld.com.se).mp3?updatedAt=1784548785247",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image.png"
+	},
+	{
+		"name": "Malwa Block",
+		"singer": "Sidhu Moose Wala",
+		"album": "Snitches Get Stitches",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Malwa%20Block%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548784978",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_7VgS9bTSD.png"
+	},
+	{
+		"name": "Hathyar",
+		"singer": "Sidhu Moose Wala",
+		"album": "Sikander 2 (Original Motion Picture Soundtrack)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Hathyar%20(Sikandar%202)%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548781769",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_LQl5DnK5f5.png"
+	},
+	{
+		"name": "Boss",
+		"singer": "Sidhu Moose Wala",
+		"album": "Snitches Get Stitches",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Boss.mp3?updatedAt=1784548777162",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_yYCpbYdzg.png?updatedAt=1784557051378"
+	},
+	{
+		"name": "Dear Mama",
+		"singer": "Sidhu Moose Wala",
+		"album": "Dear Mama (Single)",
+		"mood": "emotional",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Dear%20Mama_192(PagalWorld.com.se).mp3?updatedAt=1784548775367",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_gMIilO1TY.png"
+	},
+	{
+		"name": "Devil",
+		"singer": "Sidhu Moose Wala",
+		"album": "PBX 1",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Devil.mp3?updatedAt=1784548775325",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/pbx1.png?updatedAt=1784551842852"
+	},
+	{
+		"name": "East Side Flow",
+		"singer": "Sidhu Moose Wala",
+		"album": "East Side Flow (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/East%20Side%20Flow%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548772473",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_V8zuMUbfg.png"
+	},
+	{
+		"name": "Bitch I'm Back",
+		"singer": "Sidhu Moose Wala",
+		"album": "No Name",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Bitch%20Im%20Back%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548771270",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_9ZEBX7U6ZN.png"
+	},
+	{
+		"name": "Celebrity Killer",
+		"singer": "Sidhu Moose Wala, Tion Wayne",
+		"album": "Moosetape",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Celebrity%20Killer%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548767870",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image.png"
+	},
+	{
+		"name": "Rubicon Drill",
+		"singer": "Laddi Chahal, Parmish Verma, Gurlej Akhtar",
+		"album": "Forever",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Rubicon%20Drill_192(PagalWorld.com.se).mp3?updatedAt=1784548766278",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_7uTKJ8bfG.png"
+	},
+	{
+		"name": "The Last Ride",
+		"singer": "Sidhu Moose Wala",
+		"album": "The Last Ride (Single)",
+		"mood": "emotional",
+		"link": "https://ik.imagekit.io/shivamporto/Music/The-Last-Ride.mp3?updatedAt=1784548765685",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_PkkAA1B0r.png"
+	},
+	{
+		"name": "Sidhu Son",
+		"singer": "Sidhu Moose Wala",
+		"album": "Moosetape",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/Sidhu%20Son%20-%20Sidhu%20Moose%20Wala.mp3?updatedAt=1784548764947",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_S-EuVpYAV.png"
+	},
+	{
+		"name": "On Top",
+		"singer": "Karan Aujla",
+		"album": "On Top (Single)",
+		"mood": "happy",
+		"link": "https://ik.imagekit.io/shivamporto/Music/On%20Top_192(PagalWorld.com.se).mp3?updatedAt=1784548764104",
+		"poster": "https://ik.imagekit.io/shivamporto/Poster/image_bt-K7CgkO.png"
+	}
+]

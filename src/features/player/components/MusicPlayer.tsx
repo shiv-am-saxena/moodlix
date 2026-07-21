@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import {
     IoPause,
     IoPlay,
@@ -13,45 +13,10 @@ import {
     IoVolumeLow,
     IoVolumeMute,
 } from "react-icons/io5";
-
-type Track = {
-    name: string;
-    artist: string;
-    album: string;
-    genre: string;
-    src: string;
-    poster: string;
-};
-
-const tracks: Track[] = [
-    {
-        name: "Midnight Signal",
-        artist: "Neon Atlas",
-        album: "After Hours",
-        genre: "Synthwave",
-        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-        poster:
-            "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1200&q=80",
-    },
-    {
-        name: "Sunset Drive",
-        artist: "Velvet Avenue",
-        album: "City Lights",
-        genre: "Indie Pop",
-        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
-        poster:
-            "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1200&q=80",
-    },
-    {
-        name: "Electric Bloom",
-        artist: "Orbit Lane",
-        album: "Pulse Theory",
-        genre: "Electronic",
-        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
-        poster:
-            "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=80",
-    },
-];
+import { useSelector } from "react-redux";
+import { RootState, useAppDispatch } from "@/store/store";
+import { setCurrentIndex, play, pause, setVolume } from "@/store/playerSlice";
+import { addToHistory } from "@/store/playlistSlice";
 
 const formatTime = (seconds: number) => {
     if (!Number.isFinite(seconds)) return "0:00";
@@ -65,14 +30,15 @@ const formatTime = (seconds: number) => {
 };
 
 export default function MusicPlayer() {
+    const dispatch = useAppDispatch();
     const audioRef = useRef<HTMLAudioElement>(null);
-    const [trackIndex, setTrackIndex] = useState(0);
-    const [isPlaying, setIsPlaying] = useState(false);
-    const [currentTime, setCurrentTime] = useState(0);
-    const [duration, setDuration] = useState(0);
-    const [volume, setVolume] = useState(0.8);
+    const currentIndex = useSelector((s: RootState) => s.player.currentIndex);
+    const isPlaying = useSelector((s: RootState) => s.player.isPlaying);
+    const volume = useSelector((s: RootState) => s.player.volume);
+    const tracks = useSelector((s: RootState) => s.playlist.tracks);
 
-    const track = useMemo(() => tracks[trackIndex], [trackIndex]);
+    const index = currentIndex ?? 0;
+    const track = useMemo(() => tracks[index] ?? tracks[0], [tracks, index]);
 
     useEffect(() => {
         const audio = audioRef.current;
@@ -87,30 +53,19 @@ export default function MusicPlayer() {
 
         audio.pause();
         audio.currentTime = 0;
-        setCurrentTime(0);
-        setDuration(0);
-        setIsPlaying(false);
         audio.load();
-    }, [trackIndex]);
 
-    const playTrack = async () => {
-        const audio = audioRef.current;
-        if (!audio) return;
-
-        try {
-            await audio.play();
-            setIsPlaying(true);
-        } catch (error) {
-            console.error(error);
+        if (isPlaying) {
+            void audio.play().catch(() => { });
         }
+    }, [index, isPlaying]);
+
+    const playTrack = () => {
+        dispatch(play());
     };
 
     const pauseTrack = () => {
-        const audio = audioRef.current;
-        if (!audio) return;
-
-        audio.pause();
-        setIsPlaying(false);
+        dispatch(pause());
     };
 
     const seekBy = (seconds: number) => {
@@ -119,24 +74,32 @@ export default function MusicPlayer() {
 
         audio.currentTime = Math.min(
             Math.max(audio.currentTime + seconds, 0),
-            duration || audio.duration || 0,
+            audio.duration || 0,
         );
     };
 
     const handlePrevious = () => {
-        setTrackIndex((current) => (current === 0 ? tracks.length - 1 : current - 1));
+        if (!tracks.length) return;
+        const prev = (index === 0 ? tracks.length - 1 : index - 1) as number;
+        // push current into history if exists
+        if (tracks[index]) dispatch(addToHistory(tracks[index]));
+        dispatch(setCurrentIndex(prev));
+        dispatch(play());
     };
 
     const handleNext = () => {
-        setTrackIndex((current) => (current + 1) % tracks.length);
+        if (!tracks.length) return;
+        const next = ((index + 1) % tracks.length) as number;
+        if (tracks[index]) dispatch(addToHistory(tracks[index]));
+        dispatch(setCurrentIndex(next));
+        dispatch(play());
     };
 
     const handleSeek = (value: number) => {
         const audio = audioRef.current;
-        if (!audio || !duration) return;
+        if (!audio) return;
 
         audio.currentTime = value;
-        setCurrentTime(value);
     };
 
     const VolumeIcon = volume === 0 ? IoVolumeMute : volume < 0.5 ? IoVolumeLow : IoVolumeHigh;
@@ -188,15 +151,15 @@ export default function MusicPlayer() {
 
                 <div className="space-y-3 rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5">
                     <div className="flex items-center justify-between text-sm text-zinc-300">
-                        <span>{formatTime(currentTime)}</span>
-                        <span>{formatTime(duration)}</span>
+                        <span>--:--</span>
+                        <span>--:--</span>
                     </div>
                     <input
                         type="range"
                         min={0}
-                        max={duration || 0}
-                        value={currentTime}
-                        onChange={(event) => handleSeek(Number(event.target.value))}
+                        max={0}
+                        value={0}
+                        readOnly
                         className="h-2 w-full cursor-pointer appearance-none rounded-full bg-white/10 accent-white"
                     />
                 </div>
@@ -260,7 +223,7 @@ export default function MusicPlayer() {
                         max={1}
                         step={0.01}
                         value={volume}
-                        onChange={(event) => setVolume(Number(event.target.value))}
+                        onChange={(event) => dispatch(setVolume(Number(event.target.value)))}
                         className="h-2 w-full cursor-pointer appearance-none rounded-full bg-white/10 accent-white"
                     />
                     <span className="w-12 text-right text-sm text-zinc-300">
@@ -271,10 +234,8 @@ export default function MusicPlayer() {
 
             <audio
                 ref={audioRef}
-                src={track.src}
+                src={track?.src}
                 preload="metadata"
-                onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
-                onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
                 onEnded={handleNext}
             />
         </section>

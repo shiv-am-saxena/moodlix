@@ -89,19 +89,20 @@ export const detectExpression = ({ videoRef, landmarkerRef, scores }: DetectExpr
 	const smile = ((scores.current.get("mouthSmileLeft") ?? 0) + (scores.current.get("mouthSmileRight") ?? 0)) / 2;
 
 	const frown = ((scores.current.get("mouthFrownLeft") ?? 0) + (scores.current.get("mouthFrownRight") ?? 0)) / 2;
-	const surprise =
-		(scores.current.get("jawOpen") ?? 0) > 0.05 &&
-		(scores.current.get("browInnerUp") ?? 0) > 0.05 &&
-		(scores.current.get("eyeWideLeft") ?? 0) > 0.05 &&
-		(scores.current.get("eyeWideRight") ?? 0) > 0.05;
 
+	const pucker = scores.current.get("mouthPucker") ?? 0;
 	let exp = "😐 Neutral";
 
-	if (smile > 0.45) {
+	// 😘 Kiss / Pout
+	if (pucker > 0.5 ) {
+		exp = "😘 Romantic";
+	}
+	// 😄 Happy
+	else if (smile > 0.45) {
 		exp = "😄 Happy";
-	} else if (surprise) {
-		exp = "😲 Surprised";
-	} else if (frown > 0.001) {
+	}
+	// 😢 Sad
+	else if (frown > 0.00025) {
 		exp = "😢 Sad";
 	}
 
