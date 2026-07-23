@@ -106,14 +106,14 @@ export default function FaceExpression() {
 
     return (
         <section className="flex flex-col items-center gap-6 text-center md:items-center md:text-left">
-            <div className="relative min-size-60  flex aspect-square items-center justify-center overflow-hidden rounded-full border border-white/15 bg-linear-to-br from-zinc-900 via-zinc-950 to-black shadow-lg shadow-black/50">
+            <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-full border border-white/15 bg-linear-to-br from-zinc-900 via-zinc-950 to-black shadow-lg shadow-black/50">
                 {cameraStarted ? (
                     <video
                         ref={videoRef}
                         autoPlay
                         muted
                         playsInline
-                        className="size-60 object-cover"
+                        className="h-full w-full object-cover"
                         style={{
                             transform: "scaleX(-1)",
                         }}
