@@ -4,6 +4,8 @@ import Navbar from "@/components/Navbar";
 import { Provider } from "react-redux";
 import store from "@/store/store";
 
+
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -14,6 +16,9 @@ export default function RootLayout({
       lang="en"
       className={`h-full antialiased`}
     >
+      <head>
+        <title>Moodlix</title>
+      </head>
       <body className="min-h-screen bg-zinc-950 text-white">
         <Provider store={store}>
           <Navbar />

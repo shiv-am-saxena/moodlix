@@ -12,7 +12,6 @@ export default function Playlist() {
     const upcomingQueue = useSelector((s: RootState) => s.playlist.upcomingQueue);
     const history = useSelector((s: RootState) => s.playlist.history);
     const currentSong = useSelector((s: RootState) => s.playlist.currentSong);
-    const activeMood = useSelector((s: RootState) => s.playlist.activeMood);
 
     const playTrack = (trackId: string) => {
         dispatch(playSongFromQueueById(trackId));

@@ -13,7 +13,7 @@ const FaceExpression = dynamic(
 
 export default function Home() {
 	return (
-		<div className="grid min-h-[calc(100vh-5rem)] w-full grid-cols-[1fr_2fr_1fr] bg-zinc-950 text-white">
+		<div className="grid min-h-[calc(100vh-5rem)] w-full md:grid-cols-[1fr_2fr_1fr] bg-zinc-950 text-white xs:grid-rows-[1fr_3fr_2fr]">
 			<aside className="flex items-center justify-center border-r border-zinc-300 p-3 dark:border-zinc-800">
 				<div className="flex h-full min-h-75 items-center justify-center rounded-3xl border border-dashed border-zinc-300 bg-white/60 p-8 text-center text-lg font-medium text-zinc-500 shadow-sm backdrop-blur dark:border-zinc-700 dark:bg-white/5 dark:text-zinc-300">
 					<FaceExpression />
