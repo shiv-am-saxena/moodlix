@@ -291,12 +291,17 @@ export default function MusicPlayer() {
                         <IoPlaySkipForward className="text-lg" />
                     </button>
                 </div>
-
-                <div className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-5">
-                    <div className="flex items-center gap-2 text-sm font-medium text-zinc-300">
-                        <VolumeIcon className="text-lg" />
-                        Volume
+                <div className="space-y-3 rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5">
+                    <div className="flex items-center justify-between text-sm text-zinc-300">
+                        <span className="flex items-center gap-2 text-sm font-medium text-zinc-300">
+                            <VolumeIcon className="text-lg" />
+                            Volume
+                        </span>
+                        <span className="w-12 text-right text-sm text-zinc-300">
+                            {Math.round(volume * 100)}%
+                        </span>
                     </div>
+
                     <input
                         type="range"
                         min={0}
@@ -306,9 +311,6 @@ export default function MusicPlayer() {
                         onChange={(event) => dispatch(setVolume(Number(event.target.value)))}
                         className="h-2 w-full cursor-pointer appearance-none rounded-full bg-white/10 accent-white"
                     />
-                    <span className="w-12 text-right text-sm text-zinc-300">
-                        {Math.round(volume * 100)}%
-                    </span>
                 </div>
             </div>
 
