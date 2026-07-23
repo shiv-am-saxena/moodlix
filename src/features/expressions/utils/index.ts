@@ -1,5 +1,6 @@
 "use client";
 import { FaceLandmarker, FilesetResolver } from "@mediapipe/tasks-vision";
+import type { MoodKey } from "@/store/playlistSlice";
 
 interface InitParams {
 	landmarkerRef: React.RefObject<FaceLandmarker | null>;
@@ -91,11 +92,16 @@ export const detectExpression = ({ videoRef, landmarkerRef, scores }: DetectExpr
 	const frown = ((scores.current.get("mouthFrownLeft") ?? 0) + (scores.current.get("mouthFrownRight") ?? 0)) / 2;
 
 	const pucker = scores.current.get("mouthPucker") ?? 0;
+	const browDown = ((scores.current.get("browDownLeft") ?? 0) + (scores.current.get("browDownRight") ?? 0)) / 2;
 	let exp = "😐 Neutral";
 
 	// 😘 Kiss / Pout
-	if (pucker > 0.5 ) {
+	if (pucker > 0.5) {
 		exp = "😘 Romantic";
+	}
+	// 😠 Angry
+	else if (browDown > 0.35) {
+		exp = "😠 Angry";
 	}
 	// 😄 Happy
 	else if (smile > 0.45) {
@@ -107,4 +113,16 @@ export const detectExpression = ({ videoRef, landmarkerRef, scores }: DetectExpr
 	}
 
 	return exp;
+};
+
+export const expressionToMood = (expression: string): MoodKey | null => {
+	const normalized = expression.toLowerCase();
+
+	if (normalized.includes("happy")) return "happy";
+	if (normalized.includes("neutral")) return "neutral";
+	if (normalized.includes("sad")) return "sad";
+	if (normalized.includes("angry")) return "angry";
+	if (normalized.includes("romantic")) return "romantic";
+
+	return null;
 };

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
 import {
     IoPause,
     IoPlay,
@@ -15,30 +15,32 @@ import {
 } from "react-icons/io5";
 import { useSelector } from "react-redux";
 import { RootState, useAppDispatch } from "@/store/store";
-import { setCurrentIndex, play, pause, setVolume } from "@/store/playerSlice";
-import { addToHistory } from "@/store/playlistSlice";
-
-const formatTime = (seconds: number) => {
-    if (!Number.isFinite(seconds)) return "0:00";
-
-    const minutes = Math.floor(seconds / 60);
-    const remainingSeconds = Math.floor(seconds % 60)
-        .toString()
-        .padStart(2, "0");
-
-    return `${minutes}:${remainingSeconds}`;
-};
+import { play, pause, setVolume } from "@/store/playerSlice";
+import { moveToNextSong, moveToPreviousSong } from "@/store/playlistSlice";
 
 export default function MusicPlayer() {
     const dispatch = useAppDispatch();
     const audioRef = useRef<HTMLAudioElement>(null);
-    const currentIndex = useSelector((s: RootState) => s.player.currentIndex);
     const isPlaying = useSelector((s: RootState) => s.player.isPlaying);
     const volume = useSelector((s: RootState) => s.player.volume);
-    const tracks = useSelector((s: RootState) => s.playlist.tracks);
+    const currentSong = useSelector((s: RootState) => s.playlist.currentSong);
+    const activeMood = useSelector((s: RootState) => s.playlist.activeMood);
+    const [currentTime, setCurrentTime] = useState(0);
+    const [duration, setDuration] = useState(0);
 
-    const index = currentIndex ?? 0;
-    const track = useMemo(() => tracks[index] ?? tracks[0], [tracks, index]);
+    const track = currentSong;
+
+    const formatTime = (seconds: number) => {
+        if (!Number.isFinite(seconds) || seconds < 0) {
+            return "--:--";
+        }
+
+        const totalSeconds = Math.floor(seconds);
+        const minutes = Math.floor(totalSeconds / 60);
+        const remainingSeconds = totalSeconds % 60;
+
+        return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`;
+    };
 
     useEffect(() => {
         const audio = audioRef.current;
@@ -50,6 +52,11 @@ export default function MusicPlayer() {
     useEffect(() => {
         const audio = audioRef.current;
         if (!audio) return;
+        if (!track) {
+            audio.pause();
+            audio.currentTime = 0;
+            return;
+        }
 
         audio.pause();
         audio.currentTime = 0;
@@ -58,17 +65,17 @@ export default function MusicPlayer() {
         if (isPlaying) {
             void audio.play().catch(() => { });
         }
-    }, [index, isPlaying]);
+    }, [track, isPlaying]);
 
-    const playTrack = () => {
+    const playTrack = useCallback(() => {
         dispatch(play());
-    };
+    }, [dispatch]);
 
-    const pauseTrack = () => {
+    const pauseTrack = useCallback(() => {
         dispatch(pause());
-    };
+    }, [dispatch]);
 
-    const seekBy = (seconds: number) => {
+    const seekBy = useCallback((seconds: number) => {
         const audio = audioRef.current;
         if (!audio) return;
 
@@ -76,33 +83,105 @@ export default function MusicPlayer() {
             Math.max(audio.currentTime + seconds, 0),
             audio.duration || 0,
         );
-    };
+        setCurrentTime(audio.currentTime);
+    }, []);
 
-    const handlePrevious = () => {
-        if (!tracks.length) return;
-        const prev = (index === 0 ? tracks.length - 1 : index - 1) as number;
-        // push current into history if exists
-        if (tracks[index]) dispatch(addToHistory(tracks[index]));
-        dispatch(setCurrentIndex(prev));
-        dispatch(play());
-    };
-
-    const handleNext = () => {
-        if (!tracks.length) return;
-        const next = ((index + 1) % tracks.length) as number;
-        if (tracks[index]) dispatch(addToHistory(tracks[index]));
-        dispatch(setCurrentIndex(next));
-        dispatch(play());
-    };
-
-    const handleSeek = (value: number) => {
+    const handleTimelineChange = (event: ChangeEvent<HTMLInputElement>) => {
+        const nextTime = Number(event.target.value);
         const audio = audioRef.current;
-        if (!audio) return;
 
-        audio.currentTime = value;
+        setCurrentTime(nextTime);
+
+        if (!audio) return;
+        audio.currentTime = nextTime;
     };
+
+    const handlePrevious = useCallback(() => {
+        if (!track) return;
+        dispatch(moveToPreviousSong());
+        dispatch(play());
+    }, [dispatch, track]);
+
+    const handleNext = useCallback(() => {
+        if (!track) return;
+        dispatch(moveToNextSong());
+        dispatch(play());
+    }, [dispatch, track]);
+
+    useEffect(() => {
+        if (typeof navigator === "undefined" || !("mediaSession" in navigator)) {
+            return;
+        }
+
+        const mediaSession = navigator.mediaSession;
+
+        mediaSession.metadata = track
+            ? new MediaMetadata({
+                title: track.name,
+                artist: track.artist,
+                album: track.album,
+                artwork: track.poster
+                    ? [
+                        {
+                            src: track.poster,
+                            sizes: "512x512",
+                            type: "image/png",
+                        },
+                    ]
+                    : [],
+            })
+            : null;
+
+        mediaSession.playbackState = isPlaying ? "playing" : "paused";
+
+        mediaSession.setActionHandler("play", playTrack);
+        mediaSession.setActionHandler("pause", pauseTrack);
+        mediaSession.setActionHandler("previoustrack", handlePrevious);
+        mediaSession.setActionHandler("nexttrack", handleNext);
+        mediaSession.setActionHandler("seekbackward", () => seekBy(-10));
+        mediaSession.setActionHandler("seekforward", () => seekBy(10));
+        mediaSession.setActionHandler("seekto", (details) => {
+            const audio = audioRef.current;
+            if (!audio) return;
+
+            const nextTime = details.seekTime ?? audio.currentTime;
+            audio.currentTime = nextTime;
+            setCurrentTime(nextTime);
+        });
+
+        if (duration > 0 && Number.isFinite(duration)) {
+            mediaSession.setPositionState({
+                duration,
+                playbackRate: audioRef.current?.playbackRate || 1,
+                position: currentTime,
+            });
+        }
+
+        return () => {
+            mediaSession.setActionHandler("play", null);
+            mediaSession.setActionHandler("pause", null);
+            mediaSession.setActionHandler("previoustrack", null);
+            mediaSession.setActionHandler("nexttrack", null);
+            mediaSession.setActionHandler("seekbackward", null);
+            mediaSession.setActionHandler("seekforward", null);
+            mediaSession.setActionHandler("seekto", null);
+        };
+    }, [track, isPlaying, duration, currentTime, playTrack, pauseTrack, handlePrevious, handleNext, seekBy]);
 
     const VolumeIcon = volume === 0 ? IoVolumeMute : volume < 0.5 ? IoVolumeLow : IoVolumeHigh;
+
+    if (!track) {
+        return (
+            <section className="flex h-full w-full flex-col items-center justify-center gap-3 border border-white/10 bg-zinc-950 p-8 text-center text-white">
+                <p className="text-xs uppercase tracking-[0.22em] text-zinc-500">Emotion-aware Player</p>
+                <h2 className="text-3xl font-bold tracking-tight">Waiting for expression</h2>
+                <p className="max-w-md text-sm text-zinc-400">
+                    Start the camera and detect your facial expression. The app will activate the matching mood playlist automatically.
+                </p>
+                <p className="text-xs text-zinc-500">Active playlist: {activeMood ? `${activeMood} playlist` : "none"}</p>
+            </section>
+        );
+    }
 
     return (
         <section className="flex h-full w-full flex-col overflow-hidden border border-white/10 bg-zinc-950 text-white">
@@ -112,7 +191,7 @@ export default function MusicPlayer() {
                     alt={`${track.name} poster`}
                     fill
                     sizes="(max-width: 768px) 100vw, 768px"
-                    className="object-cover"
+                    className="object-cover bg-center"
                     priority
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-zinc-950 via-zinc-950/35 to-transparent" />
@@ -133,15 +212,15 @@ export default function MusicPlayer() {
                 <div className="grid gap-4 sm:grid-cols-2">
                     <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
                         <p className="text-xs uppercase tracking-[0.2em] text-zinc-400">Artist</p>
-                        <p className="mt-2 text-lg font-semibold">{track.artist}</p>
+                        <p className="mt-2 text-lg font-semibold text-ellipsis text-nowrap overflow-hidden">{track.artist}</p>
                     </div>
                     <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
                         <p className="text-xs uppercase tracking-[0.2em] text-zinc-400">Album</p>
                         <p className="mt-2 text-lg font-semibold">{track.album}</p>
                     </div>
                     <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                        <p className="text-xs uppercase tracking-[0.2em] text-zinc-400">Genre</p>
-                        <p className="mt-2 text-lg font-semibold">{track.genre}</p>
+                        <p className="text-xs uppercase tracking-[0.2em] text-zinc-400">Mood</p>
+                        <p className="mt-2 text-lg font-semibold capitalize">{track.mood}</p>
                     </div>
                     <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
                         <p className="text-xs uppercase tracking-[0.2em] text-zinc-400">Song</p>
@@ -151,16 +230,17 @@ export default function MusicPlayer() {
 
                 <div className="space-y-3 rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5">
                     <div className="flex items-center justify-between text-sm text-zinc-300">
-                        <span>--:--</span>
-                        <span>--:--</span>
+                        <span>{formatTime(currentTime)}</span>
+                        <span>{formatTime(duration)}</span>
                     </div>
                     <input
                         type="range"
                         min={0}
-                        max={0}
-                        value={0}
-                        readOnly
-                        className="h-2 w-full cursor-pointer appearance-none rounded-full bg-white/10 accent-white"
+                        max={duration || 0}
+                        value={currentTime}
+                        onChange={handleTimelineChange}
+                        disabled={!duration}
+                        className="h-2 w-full cursor-pointer appearance-none rounded-full bg-white/10 accent-white disabled:cursor-not-allowed"
                     />
                 </div>
 
@@ -236,6 +316,19 @@ export default function MusicPlayer() {
                 ref={audioRef}
                 src={track?.src}
                 preload="metadata"
+                onLoadStart={() => {
+                    setCurrentTime(0);
+                    setDuration(0);
+                }}
+                onLoadedMetadata={(event) => {
+                    setDuration(event.currentTarget.duration || 0);
+                }}
+                onDurationChange={(event) => {
+                    setDuration(event.currentTarget.duration || 0);
+                }}
+                onTimeUpdate={(event) => {
+                    setCurrentTime(event.currentTarget.currentTime);
+                }}
                 onEnded={handleNext}
             />
         </section>

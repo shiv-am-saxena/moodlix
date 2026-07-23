@@ -1,7 +1,11 @@
 "use client";
 import type { FaceLandmarker } from "@mediapipe/tasks-vision";
-import { useEffect, useRef, useState } from "react";
-import { detectExpression, init } from "../utils";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useSelector } from "react-redux";
+import { play } from "@/store/playerSlice";
+import { activateMoodPlaylist, type MoodKey } from "@/store/playlistSlice";
+import { RootState, useAppDispatch } from "@/store/store";
+import { detectExpression, expressionToMood, init } from "../utils";
 
 type ExpressionHistoryItem = {
     label: string;
@@ -11,9 +15,11 @@ type ExpressionHistoryItem = {
 const HISTORY_STORAGE_KEY = "moodlix-expression-history";
 
 export default function FaceExpression() {
+    const dispatch = useAppDispatch();
     const videoRef = useRef<HTMLVideoElement>(null);
     const landmarkerRef = useRef<FaceLandmarker | null>(null);
     const streamRef = useRef<MediaStream | null>(null);
+    const detectTimerRef = useRef<number | null>(null);
 
     const [cameraStarted, setCameraStarted] = useState(false);
     const [expression, setExpression] = useState("Click Detect");
@@ -30,6 +36,24 @@ export default function FaceExpression() {
         }
     });
     const scores = useRef(new Map<string, number>());
+    const activeMood = useSelector((s: RootState) => s.playlist.activeMood);
+
+    const handleStartCamera = () => {
+        setCancelled(false);
+        setCameraStarted(true);
+    };
+
+    const handleStopCamera = () => {
+        setCameraStarted(false);
+    };
+
+    const applyDetectedMood = useCallback((nextMood: MoodKey | null) => {
+        if (!nextMood) return;
+        if (activeMood === nextMood) return;
+
+        dispatch(activateMoodPlaylist(nextMood));
+        dispatch(play());
+    }, [activeMood, dispatch]);
 
     useEffect(() => {
         try {
@@ -45,6 +69,11 @@ export default function FaceExpression() {
         init({ landmarkerRef, videoRef, streamRef, cancelled });
 
         return () => {
+            if (detectTimerRef.current) {
+                window.clearInterval(detectTimerRef.current);
+                detectTimerRef.current = null;
+            }
+
             setCancelled(true);
 
             landmarkerRef.current?.close();
@@ -61,6 +90,8 @@ export default function FaceExpression() {
         if (!detectedExpression) return;
 
         setExpression(detectedExpression);
+
+        applyDetectedMood(expressionToMood(detectedExpression));
 
         const time = new Date().toLocaleTimeString([], {
             hour: "2-digit",
@@ -101,7 +132,7 @@ export default function FaceExpression() {
                             </p>
                         </div>
                         <button
-                            onClick={() => setCameraStarted(true)}
+                            onClick={handleStartCamera}
                             className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-zinc-950 transition-transform duration-200 hover:-translate-y-0.5 hover:bg-zinc-100"
                         >
                             Start Camera
@@ -112,12 +143,20 @@ export default function FaceExpression() {
 
             {cameraStarted ? (
                 <div className="flex w-full flex-col items-center justify-center gap-4 md:items-center md:text-center">
-                    <button
-                        onClick={handleDetectExpression}
-                        className="inline-flex items-center rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5 hover:bg-emerald-400"
-                    >
-                        Detect Expression
-                    </button>
+                    <div className="flex flex-wrap items-center justify-center gap-3">
+                        <button
+                            onClick={handleDetectExpression}
+                            className="inline-flex items-center rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5 hover:bg-emerald-400"
+                        >
+                            Detect Expression
+                        </button>
+                        <button
+                            onClick={handleStopCamera}
+                            className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5 hover:bg-white/10"
+                        >
+                            Stop Camera
+                        </button>
+                    </div>
 
                     <div className="space-y-1">
                         <p className="text-sm uppercase tracking-[0.2em] text-zinc-500">
@@ -130,7 +169,7 @@ export default function FaceExpression() {
                 </div>
             ) : null}
 
-            <div className="w-full max-w-sm rounded-3xl border border-white/10 bg-white/5 p-4 text-left">
+            <div className=" hidden md:block w-full max-w-sm rounded-3xl border border-white/10 bg-white/5 p-4 text-left">
                 <div className="mb-3 flex items-center justify-between gap-4">
                     <p className="text-xs uppercase tracking-[0.2em] text-zinc-500">
                         Recent Expressions

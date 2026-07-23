@@ -1,14 +1,11 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import type { Track } from "./playlistSlice";
 
 type PlayerState = {
-	currentIndex: number | null;
 	isPlaying: boolean;
 	volume: number;
 };
 
 const initialState: PlayerState = {
-	currentIndex: null,
 	isPlaying: false,
 	volume: 0.8,
 };
@@ -17,9 +14,6 @@ const playerSlice = createSlice({
 	name: "player",
 	initialState,
 	reducers: {
-		setCurrentIndex(state, action: PayloadAction<number | null>) {
-			state.currentIndex = action.payload;
-		},
 		play(state) {
 			state.isPlaying = true;
 		},
@@ -32,6 +26,6 @@ const playerSlice = createSlice({
 	},
 });
 
-export const { setCurrentIndex, play, pause, setVolume } = playerSlice.actions;
+export const { play, pause, setVolume } = playerSlice.actions;
 
 export default playerSlice.reducer;

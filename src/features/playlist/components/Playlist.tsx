@@ -4,22 +4,27 @@ import Image from "next/image";
 import { IoPlay, IoTrashOutline } from "react-icons/io5";
 import { useSelector } from "react-redux";
 import { RootState, useAppDispatch } from "@/store/store";
-import { setCurrentIndex, play } from "@/store/playerSlice";
-import { clearHistory } from "@/store/playlistSlice";
+import { play } from "@/store/playerSlice";
+import { clearHistory, clearUpcomingQueue, playSongFromQueueById } from "@/store/playlistSlice";
 
 export default function Playlist() {
     const dispatch = useAppDispatch();
-    const tracks = useSelector((s: RootState) => s.playlist.tracks);
+    const upcomingQueue = useSelector((s: RootState) => s.playlist.upcomingQueue);
     const history = useSelector((s: RootState) => s.playlist.history);
-    const currentIndex = useSelector((s: RootState) => s.player.currentIndex);
+    const currentSong = useSelector((s: RootState) => s.playlist.currentSong);
+    const activeMood = useSelector((s: RootState) => s.playlist.activeMood);
 
-    const playTrack = (nextTrackIndex: number) => {
-        dispatch(setCurrentIndex(nextTrackIndex));
+    const playTrack = (trackId: string) => {
+        dispatch(playSongFromQueueById(trackId));
         dispatch(play());
     };
 
     const clearAllHistory = () => {
         dispatch(clearHistory());
+    };
+
+    const clearQueue = () => {
+        dispatch(clearUpcomingQueue());
     };
 
     return (
@@ -94,7 +99,7 @@ export default function Playlist() {
 
                     <button
                         type="button"
-                        onClick={clearAllHistory}
+                        onClick={clearQueue}
                         className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-rose-400 transition hover:bg-white/5 hover:text-rose-300"
                     >
                         <IoTrashOutline className="text-base" />
@@ -103,47 +108,53 @@ export default function Playlist() {
                 </div>
 
                 <div className="relative min-h-0 flex-1 overflow-hidden p-3">
-                    <ul className="flex max-h-full flex-col gap-2 overflow-y-auto pr-1 scrollbar-none">
-                        {tracks.map((track, index) => {
-                            const isActive = index === currentIndex;
-                            return (
-                                <li key={track.name}>
-                                    <button
-                                        type="button"
-                                        onClick={() => playTrack(index)}
-                                        className={`flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition ${isActive
-                                            ? "bg-white/10 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]"
-                                            : "hover:bg-white/5"
-                                            }`}
-                                    >
-                                        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-zinc-800">
-                                            <Image
-                                                src={track.poster}
-                                                alt={`${track.name} poster`}
-                                                fill
-                                                sizes="64px"
-                                                className="object-cover"
-                                            />
-                                        </div>
+                    {upcomingQueue.length ? (
+                        <ul className="flex max-h-full flex-col gap-2 overflow-y-auto pr-1 scrollbar-none">
+                            {upcomingQueue.map((track) => {
+                                const isActive = currentSong?.id === track.id;
+                                return (
+                                    <li key={track.id}>
+                                        <button
+                                            type="button"
+                                            onClick={() => playTrack(track.id)}
+                                            className={`flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition ${isActive
+                                                ? "bg-white/10 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]"
+                                                : "hover:bg-white/5"
+                                                }`}
+                                        >
+                                            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-zinc-800">
+                                                <Image
+                                                    src={track.poster}
+                                                    alt={`${track.name} poster`}
+                                                    fill
+                                                    sizes="64px"
+                                                    className="object-cover"
+                                                />
+                                            </div>
 
-                                        <div className="min-w-0 flex-1">
-                                            <p className="truncate text-base font-semibold text-zinc-100">
-                                                {track.name}
-                                            </p>
-                                            <p className="truncate text-sm text-zinc-400">
-                                                {track.artist}
-                                            </p>
-                                        </div>
+                                            <div className="min-w-0 flex-1">
+                                                <p className="truncate text-base font-semibold text-zinc-100">
+                                                    {track.name}
+                                                </p>
+                                                <p className="truncate text-sm text-zinc-400">
+                                                    {track.artist}
+                                                </p>
+                                            </div>
 
-                                        <div className="flex items-center gap-3 pl-2 text-zinc-400">
-                                            <IoPlay className={isActive ? "text-emerald-400" : "text-zinc-500"} />
-                                        </div>
-                                    </button>
-                                    <div className="mx-3 border-b border-white/10" />
-                                </li>
-                            );
-                        })}
-                    </ul>
+                                            <div className="flex items-center gap-3 pl-2 text-zinc-400">
+                                                <IoPlay className={isActive ? "text-emerald-400" : "text-zinc-500"} />
+                                            </div>
+                                        </button>
+                                        <div className="mx-3 border-b border-white/10" />
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    ) : (
+                        <div className="py-10 h-full flex items-center justify-center rounded-2xl border border-dashed border-white/10 text-center text-sm text-zinc-400">
+                            No upcoming songs yet.
+                        </div>
+                    )}
                 </div>
             </div>
         </section >
