@@ -15,7 +15,7 @@ function Navbar() {
                         M
                     </span>
                     <span className="text-xl font-semibold tracking-tight text-white">
-                        moodflix
+                        moodlix
                     </span>
                 </Link>
 
